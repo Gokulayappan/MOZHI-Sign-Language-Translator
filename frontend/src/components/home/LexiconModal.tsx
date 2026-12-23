@@ -2,63 +2,73 @@
  * Modal displaying the full catalog of supported sign language gestures
  */
 
-import React, { useState } from 'react';
-import { BookOpen, Hand, Search, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { BookOpen, Search, X, CheckCircle, Database, Bookmark, Layers } from 'lucide-react';
+import { fetchISLDictionary } from '../../services/api';
+import { ISLSignEntry, ISLSupportLevel } from '../../types';
 
 interface LexiconModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-// Fallback catalog definition for client bundle
-const LOCAL_CATALOG: Record<string, { word: string; mode: string; category: string; description: string }> = {
-  "HELP": { word: "help", mode: "TWO_HAND", category: "Emergency & Support", description: "Dominant thumbs-up fist resting on flat non-dominant palm" },
-  "PRAY": { word: "please / pray", mode: "TWO_HAND", category: "Conversational", description: "Both palms pressed flat together upright" },
-  "CLAP": { word: "applause", mode: "TWO_HAND", category: "Expressions", description: "Both palms clapping or touching together in front" },
-  "BOOK": { word: "book", mode: "TWO_HAND", category: "Objects", description: "Both flat palms touching side-by-side opening like a book" },
-  "HEART": { word: "love / heart", mode: "TWO_HAND", category: "Expressions", description: "Thumbs and index fingers of both hands forming heart shape" },
-  "MORE": { word: "more", mode: "TWO_HAND", category: "Conversational", description: "Both hands with pinched fingertips tapping together" },
-  "TOGETHER": { word: "together", mode: "TWO_HAND", category: "Conversational", description: "Both fists with thumbs extended touching side-by-side" },
-  "TIME": { word: "time", mode: "TWO_HAND", category: "Conversational", description: "Dominant index finger tapping non-dominant wrist" },
-  "HELLO": { word: "hello", mode: "SINGLE_HAND", category: "Greetings", description: "Open hand with 5 fingers extended waving upright" },
-  "GOODBYE": { word: "goodbye", mode: "SINGLE_HAND", category: "Greetings", description: "Open hand waving with fingers flexing" },
-  "THANK YOU": { word: "thank you", mode: "SINGLE_HAND", category: "Greetings", description: "Flat palm moving forward from chin" },
-  "YES": { word: "yes", mode: "SINGLE_HAND", category: "Affirmation", description: "Fist nodding up and down" },
-  "NO": { word: "no", mode: "SINGLE_HAND", category: "Affirmation", description: "Index and middle finger tapping thumb" },
-  "OK": { word: "okay", mode: "SINGLE_HAND", category: "Affirmation", description: "Thumb and index fingertip touching, other 3 extended" },
-  "PEACE": { word: "peace", mode: "SINGLE_HAND", category: "Expressions", description: "V-sign with index and middle fingers extended" },
-  "I LOVE YOU": { word: "I love you", mode: "SINGLE_HAND", category: "Expressions", description: "Thumb, index, and pinky extended; middle and ring curled" },
-  "THUMBS UP": { word: "good / approve", mode: "SINGLE_HAND", category: "Affirmation", description: "Fist with thumb extended pointing upright" },
-  "THUMBS DOWN": { word: "bad / disapprove", mode: "SINGLE_HAND", category: "Affirmation", description: "Fist with thumb extended pointing downward" },
-  "CALL ME": { word: "call me", mode: "SINGLE_HAND", category: "Conversational", description: "Thumb and pinky extended, middle 3 curled (shaka)" },
-  "STOP": { word: "stop", mode: "SINGLE_HAND", category: "Emergency & Support", description: "Open flat palm facing camera with fingers upright" },
-  "WATER": { word: "water", mode: "SINGLE_HAND", category: "Needs", description: "W-sign with index, middle, ring extended touching lips" },
-  "FOOD": { word: "food / eat", mode: "SINGLE_HAND", category: "Needs", description: "Fingertips pinched together touching mouth" },
-  "PLEASE": { word: "please", mode: "SINGLE_HAND", category: "Conversational", description: "Flat palm on chest rubbing circularly" },
-  "SORRY": { word: "sorry", mode: "SINGLE_HAND", category: "Conversational", description: "Fist on chest rubbing circularly" },
-  "LETTER A": { word: "A", mode: "SINGLE_HAND", category: "Alphabet", description: "Fist with thumb straight alongside index" },
-  "LETTER B": { word: "B", mode: "SINGLE_HAND", category: "Alphabet", description: "Four fingers flat upright, thumb folded over palm" },
-  "LETTER C": { word: "C", mode: "SINGLE_HAND", category: "Alphabet", description: "Curved fingers forming a 'C' shape" },
-  "LETTER D": { word: "D", mode: "SINGLE_HAND", category: "Alphabet", description: "Index pointing up, thumb touching other three fingers" },
-  "LETTER I": { word: "I", mode: "SINGLE_HAND", category: "Alphabet", description: "Pinky extended upright, other fingers curled" },
-  "LETTER L": { word: "L", mode: "SINGLE_HAND", category: "Alphabet", description: "Thumb and index extended at a 90-degree angle" },
-  "NUMBER 1": { word: "1", mode: "SINGLE_HAND", category: "Numbers", description: "Index finger extended upright" },
-  "NUMBER 2": { word: "2", mode: "SINGLE_HAND", category: "Numbers", description: "Index and middle fingers extended upright" }
-};
+// Fallback catalog definition for client bundle when offline
+const FALLBACK_SIGNS: ISLSignEntry[] = [
+  { gloss_id: "HELP", display_name: "Help", category: "EMERGENCY", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "TWO_HAND", description: "Dominant thumbs-up fist resting on flat non-dominant palm", synonyms: ["aid", "assist"] },
+  { gloss_id: "PRAY", display_name: "Pray / Please", category: "CONVERSATIONAL", support_level: "VALIDATED_REALTIME", dataset_source: "ISLRTC", handedness: "TWO_HAND", description: "Both palms pressed flat together upright in front of chest", synonyms: ["namaste", "please"] },
+  { gloss_id: "CLAP", display_name: "Applause", category: "EXPRESSION", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE", handedness: "TWO_HAND", description: "Both palms clapping or touching together in front", synonyms: ["cheer"] },
+  { gloss_id: "BOOK", display_name: "Book", category: "EDUCATION", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "TWO_HAND", description: "Both flat palms touching side-by-side opening outward like a book", synonyms: ["textbook"] },
+  { gloss_id: "HEART", display_name: "Heart", category: "EMOTION", support_level: "VALIDATED_REALTIME", dataset_source: "ISLRTC", handedness: "TWO_HAND", description: "Thumbs and index fingers of both hands touching to form a heart shape", synonyms: ["love"] },
+  { gloss_id: "MORE", display_name: "More", category: "CONVERSATIONAL", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "TWO_HAND", description: "Both hands with pinched fingertips tapping together repeatedly", synonyms: ["additional"] },
+  { gloss_id: "TOGETHER", display_name: "Together", category: "CONVERSATIONAL", support_level: "VALIDATED_REALTIME", dataset_source: "ISLRTC", handedness: "TWO_HAND", description: "Both fists with thumbs extended touching side-by-side moving in unison", synonyms: ["jointly"] },
+  { gloss_id: "TIME", display_name: "Time", category: "TIME", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE", handedness: "TWO_HAND", description: "Dominant index finger tapping non-dominant wrist repeatedly", synonyms: ["clock"] },
+  { gloss_id: "HELLO", display_name: "Hello", category: "GREETING", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "SINGLE_HAND", description: "Open hand with 5 fingers extended waving upright beside temple", synonyms: ["hi", "namaste"] },
+  { gloss_id: "STOP", display_name: "Stop", category: "EMERGENCY", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "SINGLE_HAND", description: "Open flat palm facing camera with fingers upright and arm forward", synonyms: ["halt"] },
+  { gloss_id: "WATER", display_name: "Water", category: "NEEDS", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "SINGLE_HAND", description: "W-sign with index, middle, ring extended tapping the chin/lips", synonyms: ["drink"] },
+  { gloss_id: "FOOD", display_name: "Food", category: "NEEDS", support_level: "VALIDATED_REALTIME", dataset_source: "INCLUDE & ISLRTC", handedness: "SINGLE_HAND", description: "Fingertips pinched together repeatedly touching mouth", synonyms: ["eat", "meal"] },
+  { gloss_id: "HOSPITAL", display_name: "Hospital", category: "HEALTHCARE", support_level: "TRAINED_MODEL", dataset_source: "INCLUDE", handedness: "TWO_HAND", description: "Index finger drawing cross shape on upper opposite arm", synonyms: ["clinic"] },
+  { gloss_id: "DOCTOR", display_name: "Doctor", category: "HEALTHCARE", support_level: "TRAINED_MODEL", dataset_source: "INCLUDE & ISLRTC", handedness: "TWO_HAND", description: "Fingertips tapping wrist as if taking pulse", synonyms: ["physician"] }
+];
 
 export const LexiconModal: React.FC<LexiconModalProps> = ({ isOpen, onClose }) => {
-  const [search, setSearch] = useState('');
-  const [filterMode, setFilterMode] = useState<'ALL' | 'TWO_HAND' | 'SINGLE_HAND'>('ALL');
+  const [search, setSearch] = useState<string>('');
+  const [selectedTier, setSelectedTier] = useState<string>('ALL');
+  const [signs, setSigns] = useState<ISLSignEntry[]>(FALLBACK_SIGNS);
+  const [totalCount, setTotalCount] = useState<number>(FALLBACK_SIGNS.length);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    let isMounted = true;
+    const loadDictionary = async () => {
+      setIsLoading(true);
+      try {
+        const res = await fetchISLDictionary({
+          q: search.trim() || undefined,
+          support_level: selectedTier !== 'ALL' ? selectedTier : undefined,
+          limit: 150
+        });
+
+        if (isMounted && res && res.results) {
+          setSigns(res.results);
+          setTotalCount(res.total);
+        }
+      } catch (err) {
+        console.warn('[LexiconModal] Falling back to local catalog:', err);
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    };
+
+    loadDictionary();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isOpen, search, selectedTier]);
 
   if (!isOpen) return null;
-
-  const items = Object.entries(LOCAL_CATALOG).filter(([key, val]) => {
-    const matchesSearch = key.toLowerCase().includes(search.toLowerCase()) ||
-                          val.word.toLowerCase().includes(search.toLowerCase()) ||
-                          val.description.toLowerCase().includes(search.toLowerCase());
-    const matchesMode = filterMode === 'ALL' || val.mode === filterMode;
-    return matchesSearch && matchesMode;
-  });
 
   return (
     <div style={{
@@ -79,7 +89,7 @@ export const LexiconModal: React.FC<LexiconModalProps> = ({ isOpen, onClose }) =
         backgroundColor: 'var(--surface-primary)',
         borderRadius: 'var(--radius-lg)',
         width: '100%',
-        maxWidth: '780px',
+        maxWidth: '850px',
         maxHeight: '85vh',
         display: 'flex',
         flexDirection: 'column',
@@ -97,74 +107,90 @@ export const LexiconModal: React.FC<LexiconModalProps> = ({ isOpen, onClose }) =
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <BookOpen size={20} color="var(--accent-forest)" />
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              Supported Sign Lexicon
-            </h3>
-            <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-              {Object.keys(LOCAL_CATALOG).length} Signs
-            </span>
+            <div>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+                Indian Sign Language (ISL) Lexicon & Manifest
+              </h3>
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '0.15rem 0 0 0' }}>
+                Curated vocabulary cross-referenced with ISLRTC and AI4Bharat INCLUDE datasets.
+              </p>
+            </div>
           </div>
           <button onClick={onClose} className="btn btn-secondary" style={{ padding: '0.35rem 0.6rem' }}>
             <X size={18} />
           </button>
         </div>
 
-        {/* Search & Filter Bar */}
+        {/* Search & Support-Level Filter Bar */}
         <div style={{
           padding: '1rem 1.5rem',
           borderBottom: '1px solid var(--border-subtle)',
           backgroundColor: 'var(--surface-secondary)',
           display: 'flex',
-          gap: '1rem',
-          alignItems: 'center',
-          flexWrap: 'wrap'
+          flexDirection: 'column',
+          gap: '0.75rem'
         }}>
-          <div style={{
-            flex: 1,
-            minWidth: '220px',
-            position: 'relative',
-            display: 'flex',
-            alignItems: 'center'
-          }}>
-            <Search size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.75rem' }} />
-            <input
-              type="text"
-              placeholder="Search signs, words, or gestures..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.5rem 0.75rem 0.5rem 2.25rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-subtle)',
-                backgroundColor: 'var(--surface-primary)',
-                fontSize: '0.875rem'
-              }}
-            />
-          </div>
+          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{
+              flex: 1,
+              minWidth: '220px',
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center'
+            }}>
+              <Search size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.75rem' }} />
+              <input
+                type="text"
+                placeholder="Search by sign, English meaning, or description..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '0.5rem 0.75rem 0.5rem 2.25rem',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--border-subtle)',
+                  backgroundColor: 'var(--surface-primary)',
+                  fontSize: '0.875rem'
+                }}
+              />
+            </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button
-              onClick={() => setFilterMode('ALL')}
-              className={`btn ${filterMode === 'ALL' ? 'btn-primary' : 'btn-secondary'}`}
-              style={{ padding: '0.4rem 0.8rem', fontSize: '0.75rem' }}
-            >
-              All Signs
-            </button>
-            <button
-              onClick={() => setFilterMode('TWO_HAND')}
-              className={`btn ${filterMode === 'TWO_HAND' ? 'btn-primary' : 'btn-secondary'}`}
-              style={{ padding: '0.4rem 0.8rem', fontSize: '0.75rem' }}
-            >
-              Two-Hand Only
-            </button>
-            <button
-              onClick={() => setFilterMode('SINGLE_HAND')}
-              className={`btn ${filterMode === 'SINGLE_HAND' ? 'btn-primary' : 'btn-secondary'}`}
-              style={{ padding: '0.4rem 0.8rem', fontSize: '0.75rem' }}
-            >
-              Single-Hand
-            </button>
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => setSelectedTier('ALL')}
+                className={`btn ${selectedTier === 'ALL' ? 'btn-primary' : 'btn-secondary'}`}
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
+              >
+                All Signs ({totalCount})
+              </button>
+              <button
+                onClick={() => setSelectedTier('VALIDATED_REALTIME')}
+                className={`btn ${selectedTier === 'VALIDATED_REALTIME' ? 'btn-primary' : 'btn-secondary'}`}
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
+                title="Tested and validated for real-time camera tracking"
+              >
+                <CheckCircle size={12} style={{ marginRight: '0.25rem' }} />
+                Real-Time Validated
+              </button>
+              <button
+                onClick={() => setSelectedTier('TRAINED_MODEL')}
+                className={`btn ${selectedTier === 'TRAINED_MODEL' ? 'btn-primary' : 'btn-secondary'}`}
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
+                title="Represented in deep learning training benchmarks"
+              >
+                <Layers size={12} style={{ marginRight: '0.25rem' }} />
+                INCLUDE Model
+              </button>
+              <button
+                onClick={() => setSelectedTier('DICTIONARY_REFERENCE')}
+                className={`btn ${selectedTier === 'DICTIONARY_REFERENCE' ? 'btn-primary' : 'btn-secondary'}`}
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
+                title="Standard ISLRTC benchmark reference signs"
+              >
+                <Bookmark size={12} style={{ marginRight: '0.25rem' }} />
+                ISLRTC Reference
+              </button>
+            </div>
           </div>
         </div>
 
@@ -173,44 +199,78 @@ export const LexiconModal: React.FC<LexiconModalProps> = ({ isOpen, onClose }) =
           padding: '1.25rem 1.5rem',
           overflowY: 'auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
           gap: '1rem'
         }}>
-          {items.map(([key, val]) => (
-            <div
-              key={key}
-              style={{
-                padding: '0.9rem',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'var(--surface-primary)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between'
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
-                    {key}
-                  </span>
-                  <span className={`badge ${val.mode === 'TWO_HAND' ? 'badge-teal' : 'badge-neutral'}`} style={{ fontSize: '0.65rem' }}>
-                    {val.mode === 'TWO_HAND' ? '2-Hand' : '1-Hand'}
-                  </span>
-                </div>
-                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--accent-forest)', marginBottom: '0.4rem' }}>
-                  "{val.word}"
-                </div>
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                  {val.description}
-                </p>
-              </div>
-            </div>
-          ))}
+          {signs.map((sign) => {
+            const isRealtime = sign.support_level === 'VALIDATED_REALTIME';
+            const isTrained = sign.support_level === 'TRAINED_MODEL';
 
-          {items.length === 0 && (
-            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)' }}>
+            return (
+              <div
+                key={sign.gloss_id}
+                style={{
+                  padding: '1rem',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--surface-primary)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.9375rem', color: 'var(--text-primary)' }}>
+                      {sign.display_name}
+                    </span>
+                    <span className={`badge ${sign.handedness === 'TWO_HAND' ? 'badge-teal' : 'badge-neutral'}`} style={{ fontSize: '0.65rem' }}>
+                      {sign.handedness === 'TWO_HAND' ? '2-Hand' : '1-Hand'}
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.45rem', flexWrap: 'wrap' }}>
+                    <span
+                      className={`badge ${isRealtime ? 'badge-success' : isTrained ? 'badge-teal' : 'badge-neutral'}`}
+                      style={{ fontSize: '0.625rem' }}
+                    >
+                      {isRealtime ? 'Live Ready' : isTrained ? 'Model Ready' : 'ISLRTC Dict'}
+                    </span>
+                    <span style={{ fontSize: '0.6875rem', color: 'var(--text-secondary)' }}>
+                      Gloss: <code style={{ fontSize: '0.6875rem', color: 'var(--accent-forest)' }}>{sign.gloss_id}</code>
+                    </span>
+                  </div>
+
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45, margin: '0 0 0.5rem 0' }}>
+                    {sign.description}
+                  </p>
+                </div>
+
+                <div style={{
+                  paddingTop: '0.5rem',
+                  borderTop: '1px solid var(--border-subtle)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  fontSize: '0.6875rem',
+                  color: 'var(--text-muted)'
+                }}>
+                  <span>Source: {sign.dataset_source}</span>
+                  <span style={{ textTransform: 'capitalize' }}>{sign.category.toLowerCase()}</span>
+                </div>
+              </div>
+            );
+          })}
+
+          {signs.length === 0 && !isLoading && (
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '2.5rem', color: 'var(--text-secondary)' }}>
               No signs matched your search criteria.
+            </div>
+          )}
+
+          {isLoading && (
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)' }}>
+              Loading dictionary manifest...
             </div>
           )}
         </div>
@@ -218,3 +278,4 @@ export const LexiconModal: React.FC<LexiconModalProps> = ({ isOpen, onClose }) =
     </div>
   );
 };
+

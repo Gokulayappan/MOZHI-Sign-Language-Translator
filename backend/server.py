@@ -21,6 +21,8 @@ import signal
 import asyncio
 import logging
 import threading
+import urllib.parse
+from dataclasses import asdict
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from concurrent.futures import ThreadPoolExecutor
 from typing import Dict, List, Optional, Any, Tuple
@@ -45,6 +47,8 @@ from vision.feature_extractor import DualHandFeatureExtractor
 from recognition.gesture_classifier import GestureClassifier, GESTURE_CATALOG
 from recognition.temporal_engine import TemporalRecognitionEngine
 from translation.sentence_translator import SignToSentenceTranslator
+from translation.translation_service import TranslationService
+from dictionary.dictionary_service import ISLDictionaryService
 from diagnostics.telemetry import PipelineTelemetry
 from video_analysis.video_processor import VideoAnalysisManager, VideoJob
 
@@ -71,6 +75,8 @@ class PipelineState:
 
 pipeline_state = PipelineState()
 video_manager = VideoAnalysisManager(tracker=pipeline_state.tracker)
+dictionary_service = ISLDictionaryService.get_instance()
+translation_service = TranslationService.get_instance()
 
 
 def sync_process_frame(
@@ -347,6 +353,61 @@ class RestHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(resp).encode("utf-8"))
 
         # -------------------------------------------------------------
+        # ISL DICTIONARY & VOCABULARY MANIFEST ENDPOINTS
+        # -------------------------------------------------------------
+        elif clean_path == "/api/dictionary":
+            parsed_url = urllib.parse.urlparse(self.path)
+            query_params = urllib.parse.parse_qs(parsed_url.query)
+            q = query_params.get("q", [""])[0]
+            cat = query_params.get("category", [None])[0]
+            sup = query_params.get("support_level", [None])[0]
+            try:
+                page = int(query_params.get("page", ["1"])[0])
+            except ValueError:
+                page = 1
+            try:
+                limit = int(query_params.get("limit", ["50"])[0])
+            except ValueError:
+                limit = 50
+
+            search_results = dictionary_service.search(
+                query=q,
+                category=cat,
+                support_level=sup,
+                page=page,
+                limit=limit
+            )
+            resp = {
+                "summary": dictionary_service.get_summary(),
+                "data": search_results
+            }
+            self._set_headers(200)
+            self.wfile.write(json.dumps(resp).encode("utf-8"))
+
+        elif clean_path.startswith("/api/dictionary/"):
+            gloss_id = clean_path.split("/api/dictionary/")[1].strip()
+            entry = dictionary_service.get_entry(gloss_id)
+            if entry is None:
+                self._set_headers(404)
+                self.wfile.write(json.dumps({"error": f"Sign '{gloss_id}' not found in ISL dictionary"}).encode("utf-8"))
+            else:
+                self._set_headers(200)
+                self.wfile.write(json.dumps({"entry": entry}).encode("utf-8"))
+
+        # -------------------------------------------------------------
+        # TRANSLATION SERVICE CONFIGURATION ENDPOINT
+        # -------------------------------------------------------------
+        elif clean_path == "/api/translation/config":
+            resp = {
+                "active_provider": translation_service.active_provider_name,
+                "is_groq_configured": translation_service.groq_provider.is_configured(),
+                "groq_model": translation_service.groq_provider.model,
+                "supported_providers": ["groq", "mock", "deterministic"]
+            }
+            self._set_headers(200)
+            self.wfile.write(json.dumps(resp).encode("utf-8"))
+
+        # -------------------------------------------------------------
         # VIDEO ANALYSIS GET ENDPOINTS
         # -------------------------------------------------------------
         elif clean_path.startswith("/api/video-jobs/"):
@@ -459,6 +520,45 @@ class RestHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "spoken", "text": text}).encode("utf-8"))
 
         # -------------------------------------------------------------
+        # TRANSLATION SERVICE DIRECT EXECUTION ENDPOINTS
+        # -------------------------------------------------------------
+        elif clean_path == "/api/translation/translate":
+            try:
+                payload = json.loads(body.decode("utf-8")) if body else {}
+            except Exception:
+                payload = {}
+            seq = payload.get("sequence", [])
+            ctx = payload.get("context", None)
+            target_lang = payload.get("target_language", "English")
+            prov = payload.get("provider", None)
+
+            trans_res = translation_service.translate_sequence(
+                sequence=seq,
+                context=ctx,
+                target_language=target_lang,
+                provider_override=prov
+            )
+            self._set_headers(200)
+            self.wfile.write(json.dumps(asdict(trans_res)).encode("utf-8"))
+
+        elif clean_path == "/api/translation/provider":
+            try:
+                payload = json.loads(body.decode("utf-8")) if body else {}
+            except Exception:
+                payload = {}
+            new_prov = payload.get("provider", "")
+            if new_prov:
+                translation_service.set_active_provider(new_prov)
+                self._set_headers(200)
+                self.wfile.write(json.dumps({
+                    "status": "success",
+                    "active_provider": translation_service.active_provider_name
+                }).encode("utf-8"))
+            else:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"error": "Missing 'provider' field"}).encode("utf-8"))
+
+        # -------------------------------------------------------------
         # VIDEO ANALYSIS POST: UPLOAD VIDEO & START JOB
         # -------------------------------------------------------------
         elif clean_path == "/api/video-jobs":
@@ -511,8 +611,9 @@ class RestHandler(BaseHTTPRequestHandler):
                         req_payload = {}
                     target_lang = req_payload.get("target_language", "English")
                     context_prompt = req_payload.get("context_prompt", None)
+                    provider = req_payload.get("provider", None)
 
-                    res = video_manager.refine_with_llm(job_id, target_lang, context_prompt)
+                    res = video_manager.refine_with_llm(job_id, target_lang, context_prompt, provider)
                     if res is None:
                         self._set_headers(404)
                         self.wfile.write(json.dumps({"error": f"Job '{job_id}' not found"}).encode("utf-8"))

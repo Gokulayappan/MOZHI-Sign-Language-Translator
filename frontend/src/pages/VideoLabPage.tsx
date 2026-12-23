@@ -174,11 +174,18 @@ export const VideoLabPage: React.FC<VideoLabPageProps> = ({ isWsConnected = fals
     }
   };
 
-  const handleRefineWithLlm = async (targetLang: string) => {
+  const [refineStatus, setRefineStatus] = useState<string | undefined>(undefined);
+  const [refineUncertainty, setRefineUncertainty] = useState<string | null | undefined>(undefined);
+
+  const handleRefineWithLlm = async (targetLang: string, provider?: string) => {
     if (!activeJob) return;
     setIsRefiningLlm(true);
     try {
-      await refineVideoWithLlm(activeJob.id, targetLang);
+      const res = await refineVideoWithLlm(activeJob.id, targetLang, provider);
+      if (res) {
+        setRefineStatus(res.status);
+        setRefineUncertainty(res.uncertainty_notes);
+      }
       const tr = await fetchVideoTranscript(activeJob.id);
       setTranscript(tr);
     } finally {
@@ -278,6 +285,8 @@ export const VideoLabPage: React.FC<VideoLabPageProps> = ({ isWsConnected = fals
                 orderedSequence={transcript?.ordered_sequence || []}
                 isRefiningLlm={isRefiningLlm}
                 onRefineWithLlm={handleRefineWithLlm}
+                status={refineStatus}
+                uncertaintyNotes={refineUncertainty}
               />
             </div>
           </div>

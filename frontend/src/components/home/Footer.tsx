@@ -23,10 +23,10 @@ export const Footer: React.FC = () => {
       }}>
         <div>
           <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-            AuraSign Platform
+            MOZHI Platform
           </div>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            Real-Time Dual-Hand Continuous Sign Language Translation
+            Indian Sign Language Translator & Dual-Hand Continuous Translation
           </div>
         </div>
 

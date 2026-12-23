@@ -1,8 +1,16 @@
 /**
- * REST API Client for AuraSign Backend (Port 8000)
+ * REST API Client for MOZHI Backend (Port 8000)
  */
 
-import { LexiconResponse, TranscriptItem } from '../types';
+import {
+  LexiconResponse,
+  TranscriptItem,
+  ISLDictionaryResponse,
+  ISLSignEntry,
+  TranslationConfigResponse,
+  TranslationResultResponse,
+  TranslationProviderType
+} from '../types';
 
 const API_BASE_URL = 'http://localhost:8000/api';
 
@@ -205,13 +213,17 @@ export async function rerunVideoSentence(
 
 export async function refineVideoWithLlm(
   jobId: string,
-  targetLanguage: string = 'English'
-): Promise<{ success: boolean; llm_refined_sentence: string; generation_method: string }> {
+  targetLanguage: string = 'English',
+  provider?: string
+): Promise<{ success: boolean; llm_refined_sentence: string; generation_method: string; status?: string; uncertainty_notes?: string }> {
   try {
+    const payload: Record<string, any> = { target_language: targetLanguage };
+    if (provider) payload.provider = provider;
+
     const res = await fetch(`${API_BASE_URL}/video-jobs/${jobId}/refine-llm`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ target_language: targetLanguage })
+      body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
@@ -236,4 +248,108 @@ export async function cancelVideoJob(jobId: string): Promise<boolean> {
 export function getVideoMediaUrl(jobId: string): string {
   return `${API_BASE_URL}/video-jobs/${jobId}/video`;
 }
+
+// -------------------------------------------------------------
+// ISL Dictionary & Lexicon Manifest API
+// -------------------------------------------------------------
+
+export async function fetchISLDictionary(params: {
+  q?: string;
+  category?: string;
+  support_level?: string;
+  page?: number;
+  limit?: number;
+} = {}): Promise<ISLDictionaryResponse | null> {
+  try {
+    const url = new URL(`${API_BASE_URL}/dictionary`);
+    if (params.q) url.searchParams.set('q', params.q);
+    if (params.category) url.searchParams.set('category', params.category);
+    if (params.support_level) url.searchParams.set('support_level', params.support_level);
+    if (params.page) url.searchParams.set('page', params.page.toString());
+    if (params.limit) url.searchParams.set('limit', params.limit.toString());
+
+    const res = await fetch(url.toString(), { method: 'GET' });
+    if (!res.ok) return null;
+    const raw = await res.json();
+    if (raw && raw.data && Array.isArray(raw.data.results)) {
+      return {
+        total: raw.data.total,
+        page: raw.data.page,
+        limit: raw.data.limit,
+        results: raw.data.results,
+        query: params.q,
+        category: params.category,
+        support_level: params.support_level
+      };
+    }
+    return raw;
+  } catch (err) {
+    console.error('[API] fetchISLDictionary error:', err);
+    return null;
+  }
+}
+
+export async function fetchISLSign(glossId: string): Promise<ISLSignEntry | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/dictionary/${encodeURIComponent(glossId)}`, { method: 'GET' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) {
+    console.error('[API] fetchISLSign error:', err);
+    return null;
+  }
+}
+
+// -------------------------------------------------------------
+// Natural Language Translation API
+// -------------------------------------------------------------
+
+export async function fetchTranslationConfig(): Promise<TranslationConfigResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/translation/config`, { method: 'GET' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) {
+    console.error('[API] fetchTranslationConfig error:', err);
+    return null;
+  }
+}
+
+export async function setTranslationProvider(provider: TranslationProviderType): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/translation/provider`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ provider })
+    });
+    return res.ok;
+  } catch (err) {
+    console.error('[API] setTranslationProvider error:', err);
+    return false;
+  }
+}
+
+export async function translateSequence(
+  sequence: string[],
+  provider?: TranslationProviderType,
+  context?: string
+): Promise<TranslationResultResponse | null> {
+  try {
+    const payload: Record<string, any> = { sequence };
+    if (provider) payload.provider = provider;
+    if (context) payload.context = context;
+
+    const res = await fetch(`${API_BASE_URL}/translation/translate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) {
+    console.error('[API] translateSequence error:', err);
+    return null;
+  }
+}
+
 

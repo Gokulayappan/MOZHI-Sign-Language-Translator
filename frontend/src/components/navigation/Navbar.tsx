@@ -42,17 +42,18 @@ export const Navbar: React.FC<NavbarProps> = ({ isWsConnected, onOpenLexicon }) 
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontWeight: 700,
-            fontSize: '1.15rem'
+            fontWeight: 800,
+            fontSize: '1.25rem',
+            letterSpacing: '-0.02em'
           }}>
-            AS
+            M
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '1.125rem', color: 'var(--text-primary)', letterSpacing: '-0.015em' }}>
-              AuraSign
+            <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
+              MOZHI
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.1 }}>
-              Real-Time Sign Language Translation
+              Indian Sign Language Translator
             </div>
           </div>
         </Link>

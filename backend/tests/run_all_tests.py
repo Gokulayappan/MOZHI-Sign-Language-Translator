@@ -293,11 +293,17 @@ if __name__ == "__main__":
     print("RUNNING AUTOMATED TEST SUITE: SIGN LANGUAGE PLATFORM")
     print("=======================================================\n")
     from tests.test_video_analysis import TestVideoAnalysisPipeline
+    from tests.test_landmark_integrity import TestLandmarkIntegrity
+    from tests.test_translation_service import TestTranslationService
+    from tests.test_dictionary_manifest import TestDictionaryManifest
 
     runner = unittest.TextTestRunner(verbosity=2)
     suite = unittest.TestSuite()
     suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(TestSignLanguagePlatform))
     suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(TestVideoAnalysisPipeline))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(TestLandmarkIntegrity))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(TestTranslationService))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(TestDictionaryManifest))
     result = runner.run(suite)
     if result.wasSuccessful():
         print(f"\n>>> ALL {result.testsRun} TESTS PASSED SUCCESSFULLY! <<<\n")
@@ -305,3 +311,4 @@ if __name__ == "__main__":
     else:
         print("\n>>> TEST FAILURES DETECTED! <<<\n")
         sys.exit(1)
+

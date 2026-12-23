@@ -169,3 +169,58 @@ export interface VideoTranscriptResponse {
   generation_method: string;
 }
 
+// -------------------------------------------------------------
+// ISL Dictionary & Lexicon Manifest Contracts
+// -------------------------------------------------------------
+
+export type ISLSupportLevel = 'VALIDATED_REALTIME' | 'TRAINED_MODEL' | 'DICTIONARY_REFERENCE';
+
+export interface ISLSignEntry {
+  gloss_id: string;
+  display_name: string;
+  category: string;
+  support_level: ISLSupportLevel;
+  dataset_source: string;
+  handedness: 'TWO_HAND' | 'SINGLE_HAND' | 'AMBIDEXTROUS';
+  description: string;
+  synonyms: string[];
+}
+
+export interface ISLDictionaryResponse {
+  query?: string;
+  category?: string;
+  support_level?: string;
+  page: number;
+  limit: number;
+  total: number;
+  results: ISLSignEntry[];
+}
+
+export interface ISLDictionarySummary {
+  total_signs: number;
+  counts_by_support_level: Record<string, number>;
+  categories: string[];
+}
+
+// -------------------------------------------------------------
+// Translation Provider & Config Contracts
+// -------------------------------------------------------------
+
+export type TranslationProviderType = 'groq' | 'mock' | 'deterministic';
+
+export interface TranslationConfigResponse {
+  active_provider: TranslationProviderType;
+  is_groq_configured: boolean;
+  groq_model: string;
+  available_providers: TranslationProviderType[];
+}
+
+export interface TranslationResultResponse {
+  sentence: string;
+  source_glosses: string[];
+  uncertainty_notes?: string | null;
+  generation_method: string;
+  status: string;
+}
+
+

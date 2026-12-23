@@ -24,7 +24,7 @@ export const LimitationsNotice: React.FC = () => {
           </div>
 
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-            To ensure complete architectural integrity and explainability, AuraSign operates strictly on verified runtime components without fabricating model predictions or confidence scores.
+            To ensure complete architectural integrity and explainability, MOZHI operates strictly on verified runtime components without fabricating model predictions or confidence scores.
           </p>
 
           <div style={{

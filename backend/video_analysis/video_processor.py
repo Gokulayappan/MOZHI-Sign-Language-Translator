@@ -35,6 +35,7 @@ from vision.hand_tracker import DualHandTracker
 from vision.feature_extractor import DualHandFeatureExtractor
 from recognition.gesture_classifier import GestureClassifier
 from translation.sentence_translator import SignToSentenceTranslator
+from translation.translation_service import TranslationService
 
 logger = logging.getLogger("VideoProcessor")
 
@@ -426,12 +427,13 @@ class VideoAnalysisManager:
         self,
         job_id: str,
         target_language: str = "English",
-        context_prompt: Optional[str] = None
+        context_prompt: Optional[str] = None,
+        provider: Optional[str] = None
     ) -> Optional[Dict[str, Any]]:
         """
-        Stage C: Optional LLM-assisted grammatical refinement.
-        Uses structured prompt receiving ONLY the completed recognized sequence.
-        Clearly labels output as 'LLM-Refined' without inventing unsupported facts.
+        Stage C: Natural-language sentence translation & refinement.
+        Delegates through TranslationService (Mock, Groq with fallback, or Deterministic).
+        Clearly labels output provenance and avoids hallucinated content.
         """
         job = self.jobs.get(job_id)
         if not job:
@@ -441,80 +443,29 @@ class VideoAnalysisManager:
         if not tokens:
             return {
                 "llm_refined_sentence": "No tokens available for refinement.",
-                "generation_method": "LLM_FALLBACK",
-                "input_tokens": []
+                "generation_method": "DETERMINISTIC_FALLBACK",
+                "input_tokens": [],
+                "status": "empty_input",
+                "is_faithful": True
             }
 
-        # Check for OpenAI or Google Gemini API key in environment
-        gemini_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-        openai_key = os.environ.get("OPENAI_API_KEY")
+        trans_service = TranslationService.get_instance()
+        res = trans_service.translate_sequence(
+            sequence=tokens,
+            context=context_prompt,
+            target_language=target_language,
+            provider_override=provider
+        )
 
-        refined_text = None
-        method = "DETERMINISTIC_FALLBACK"
-
-        if gemini_key:
-            try:
-                import google.generativeai as genai
-                genai.configure(api_key=gemini_key)
-                model = genai.GenerativeModel("gemini-1.5-flash")
-                prompt = (
-                    f"You are a professional Sign Language linguistic interpreter.\n"
-                    f"The following sequence of sign glosses was recognized in chronological order from a signer:\n"
-                    f"Glosses: {tokens}\n"
-                    f"Deterministic translation: \"{job.deterministic_sentence}\"\n"
-                    f"Task: Rewrite this into a concise, fluent {target_language} sentence that faithfully conveys "
-                    f"only the meaning expressed by these exact signs without adding fictional details, assumptions, or hallucinations.\n"
-                    f"Output ONLY the final sentence."
-                )
-                response = model.generate_content(prompt)
-                if response and response.text:
-                    refined_text = response.text.strip()
-                    method = "GEMINI_REFINED"
-            except Exception as e:
-                logger.warning(f"Gemini LLM refinement error: {e}")
-
-        elif openai_key:
-            try:
-                import urllib.request
-                import json
-                prompt = (
-                    f"You are a professional Sign Language linguistic interpreter.\n"
-                    f"Sign glosses: {tokens}\n"
-                    f"Baseline translation: \"{job.deterministic_sentence}\"\n"
-                    f"Rewrite into fluent {target_language} reflecting only these signs. Output ONLY the sentence."
-                )
-                req_data = json.dumps({
-                    "model": "gpt-4o-mini",
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.2
-                }).encode("utf-8")
-                req = urllib.request.Request(
-                    "https://api.openai.com/v1/chat/completions",
-                    data=req_data,
-                    headers={
-                        "Content-Type": "application/json",
-                        "Authorization": f"Bearer {openai_key}"
-                    }
-                )
-                with urllib.request.urlopen(req, timeout=10) as resp:
-                    resp_json = json.loads(resp.read().decode("utf-8"))
-                    refined_text = resp_json["choices"][0]["message"]["content"].strip()
-                    method = "OPENAI_REFINED"
-            except Exception as e:
-                logger.warning(f"OpenAI LLM refinement error: {e}")
-
-        # If no external API key is present, provide intelligent linguistic rule refinement
-        if not refined_text:
-            # Deterministic grammar rule output with honest attribution
-            refined_text = job.deterministic_sentence
-            method = "DETERMINISTIC_RULE_BASED (LLM API key not configured)"
-
-        job.llm_refined_sentence = refined_text
+        job.llm_refined_sentence = res.sentence
         job.llm_used = True
 
         return {
-            "llm_refined_sentence": refined_text,
-            "generation_method": method,
+            "llm_refined_sentence": res.sentence,
+            "generation_method": res.generation_method,
             "input_tokens": tokens,
+            "uncertainty_notes": res.uncertainty_notes,
+            "status": res.status,
             "is_faithful": True
         }
+

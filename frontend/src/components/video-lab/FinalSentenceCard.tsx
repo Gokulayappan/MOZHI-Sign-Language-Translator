@@ -15,7 +15,9 @@ interface FinalSentenceCardProps {
   generationMethod?: string;
   orderedSequence: string[];
   isRefiningLlm?: boolean;
-  onRefineWithLlm: (targetLanguage: string) => Promise<void>;
+  onRefineWithLlm: (targetLanguage: string, provider?: string) => Promise<void>;
+  status?: string;
+  uncertaintyNotes?: string | null;
 }
 
 export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
@@ -25,12 +27,15 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
   generationMethod,
   orderedSequence,
   isRefiningLlm = false,
-  onRefineWithLlm
+  onRefineWithLlm,
+  status,
+  uncertaintyNotes
 }) => {
   const [copiedDet, setCopiedDet] = useState<boolean>(false);
   const [copiedLlm, setCopiedLlm] = useState<boolean>(false);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [targetLanguage, setTargetLanguage] = useState<string>('English');
+  const [selectedProvider, setSelectedProvider] = useState<string>('mock');
 
   const handleCopy = (text: string, isLlm: boolean) => {
     navigator.clipboard.writeText(text);
@@ -63,6 +68,7 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
   };
 
   const hasTokens = orderedSequence.length > 0;
+  const isGroqKeyMissing = status === 'groq_key_required' || (generationMethod && generationMethod.includes('FALLBACK') && selectedProvider === 'groq');
 
   return (
     <div className="card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -162,7 +168,7 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
         backgroundColor: 'var(--surface-primary)',
         border: '1px solid var(--border-subtle)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span className="badge" style={{
               fontSize: '0.6875rem',
@@ -173,13 +179,31 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
               LLM Refinement
             </span>
             {generationMethod && (
-              <span style={{ fontSize: '0.6875rem', color: 'var(--text-secondary)' }}>
+              <span className={`badge ${generationMethod.includes('MOCK') ? 'badge-teal' : generationMethod.includes('GROQ') ? 'badge-success' : 'badge-neutral'}`} style={{ fontSize: '0.6875rem' }}>
                 {generationMethod}
               </span>
             )}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {/* Provider Selector */}
+            <select
+              value={selectedProvider}
+              onChange={(e) => setSelectedProvider(e.target.value)}
+              style={{
+                fontSize: '0.75rem',
+                padding: '0.25rem 0.5rem',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border-subtle)',
+                backgroundColor: 'var(--surface-secondary)',
+                color: 'var(--text-primary)'
+              }}
+            >
+              <option value="mock">Mock LLM (Deterministic Simulation)</option>
+              <option value="groq">Groq LLM (llama-3.3-70b)</option>
+              <option value="deterministic">Deterministic Rules</option>
+            </select>
+
             {llmRefinedSentence && (
               <>
                 <button
@@ -202,7 +226,7 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
             )}
 
             <button
-              onClick={() => onRefineWithLlm(targetLanguage)}
+              onClick={() => onRefineWithLlm(targetLanguage, selectedProvider)}
               disabled={isRefiningLlm || !hasTokens}
               className="btn btn-primary"
               style={{ padding: '0.3rem 0.75rem', fontSize: '0.75rem' }}
@@ -212,6 +236,27 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Informational Alert if Groq Key is Missing */}
+        {isGroqKeyMissing && (
+          <div style={{
+            marginBottom: '0.75rem',
+            padding: '0.5rem 0.75rem',
+            backgroundColor: 'var(--surface-secondary)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-sm)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            fontSize: '0.75rem',
+            color: 'var(--text-secondary)'
+          }}>
+            <AlertCircle size={14} color="var(--accent-forest)" style={{ flexShrink: 0 }} />
+            <span>
+              Groq API Key not yet configured in local environment. Translation safely used deterministic rule-based grammar.
+            </span>
+          </div>
+        )}
 
         <div style={{
           fontSize: '1.0625rem',
@@ -244,3 +289,4 @@ export const FinalSentenceCard: React.FC<FinalSentenceCardProps> = ({
     </div>
   );
 };
+

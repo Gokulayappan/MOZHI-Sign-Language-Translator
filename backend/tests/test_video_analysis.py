@@ -280,6 +280,7 @@ class TestVideoAnalysisPipeline(unittest.TestCase):
     def test_llm_refinement_fallback_when_no_api_key(self):
         """Falls back cleanly to deterministic sentence when LLM key is missing."""
         # Ensure keys are unset
+        os.environ.pop("GROQ_API_KEY", None)
         os.environ.pop("GEMINI_API_KEY", None)
         os.environ.pop("GOOGLE_API_KEY", None)
         os.environ.pop("OPENAI_API_KEY", None)
@@ -300,14 +301,14 @@ class TestVideoAnalysisPipeline(unittest.TestCase):
             frames_processed=30,
             timeline_events=[],
             ordered_sequence=["HELP", "PLEASE"],
-            deterministic_sentence="Please help."
+            deterministic_sentence="Please help me!"
         )
         self.manager.jobs[job_id] = job
 
         res = self.manager.refine_with_llm(job_id, target_language="English")
         self.assertIsNotNone(res)
-        self.assertIn("DETERMINISTIC_RULE_BASED", res["generation_method"])
-        self.assertEqual(res["llm_refined_sentence"], "Please help.")
+        self.assertIn("DETERMINISTIC", res["generation_method"])
+        self.assertEqual(res["llm_refined_sentence"], "Please help me!")
 
     def test_job_cancellation_and_cleanup(self):
         """Cancels a job and removes temporary file."""

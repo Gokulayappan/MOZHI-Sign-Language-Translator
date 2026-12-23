@@ -1,5 +1,5 @@
 /**
- * High-Performance WebSocket Streaming Client for AuraSign
+ * High-Performance WebSocket Streaming Client for MOZHI
  * Manages streaming connection, backpressure, and automatic reconnection.
  */
 

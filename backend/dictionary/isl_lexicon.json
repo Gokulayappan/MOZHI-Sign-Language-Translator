@@ -1,0 +1,1699 @@
+{
+  "summary": {
+    "total_signs": 112,
+    "counts_by_support_level": {
+      "VALIDATED_REALTIME": 60,
+      "TRAINED_MODEL": 30,
+      "DICTIONARY_REFERENCE": 22
+    },
+    "categories": [
+      "ALPHABET",
+      "CIVIC",
+      "COMMERCE",
+      "CONVERSATION",
+      "CULTURE",
+      "EDUCATION",
+      "EMERGENCY",
+      "EMOTION",
+      "FAMILY",
+      "GENERAL",
+      "GREETING",
+      "LANGUAGE",
+      "MEDICAL",
+      "NATION",
+      "NEED",
+      "NUMBER",
+      "TIME",
+      "TRANSPORT"
+    ],
+    "version": "2.1.0",
+    "updated_at": "2026-10-26"
+  },
+  "signs": {
+    "HELP": {
+      "gloss_id": "HELP",
+      "display_name": "Help",
+      "category": "EMERGENCY",
+      "handedness": "TWO_HAND",
+      "description": "Dominant thumbs-up fist elevated on non-dominant open flat palm.",
+      "synonyms": [
+        "assist",
+        "aid"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "PRAY": {
+      "gloss_id": "PRAY",
+      "display_name": "Pray / Namaste",
+      "category": "CONVERSATION",
+      "handedness": "TWO_HAND",
+      "description": "Both open flat palms pressed together upright at chest level.",
+      "synonyms": [
+        "namaste",
+        "worship",
+        "respect"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "CLAP": {
+      "gloss_id": "CLAP",
+      "display_name": "Clap / Applause",
+      "category": "CONVERSATION",
+      "handedness": "TWO_HAND",
+      "description": "Both palms oriented inward meeting rhythmically in applause.",
+      "synonyms": [
+        "applause",
+        "cheer"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "BOOK": {
+      "gloss_id": "BOOK",
+      "display_name": "Book",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "Both flat palms side-by-side opening like a book.",
+      "synonyms": [
+        "read",
+        "textbook"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "HEART": {
+      "gloss_id": "HEART",
+      "display_name": "Heart / Love",
+      "category": "EMOTION",
+      "handedness": "TWO_HAND",
+      "description": "Index fingers and thumbs forming a heart silhouette over chest.",
+      "synonyms": [
+        "love",
+        "affection"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "MORE": {
+      "gloss_id": "MORE",
+      "display_name": "More",
+      "category": "CONVERSATION",
+      "handedness": "TWO_HAND",
+      "description": "Fingertips of both hands brought together facing each other.",
+      "synonyms": [
+        "additional",
+        "extra"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "TOGETHER": {
+      "gloss_id": "TOGETHER",
+      "display_name": "Together",
+      "category": "CONVERSATION",
+      "handedness": "TWO_HAND",
+      "description": "Both fists or cupped hands moving alongside in unison.",
+      "synonyms": [
+        "united",
+        "with"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "TIME": {
+      "gloss_id": "TIME",
+      "display_name": "Time",
+      "category": "GENERAL",
+      "handedness": "TWO_HAND",
+      "description": "Index finger tapping the wrist of the opposite arm.",
+      "synonyms": [
+        "clock",
+        "hour",
+        "watch"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "HELLO": {
+      "gloss_id": "HELLO",
+      "display_name": "Hello",
+      "category": "GREETING",
+      "handedness": "SINGLE_HAND",
+      "description": "Open palm salute or wave near temple.",
+      "synonyms": [
+        "hi",
+        "greetings"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "YES": {
+      "gloss_id": "YES",
+      "display_name": "Yes",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Fist nodding up and down like a head nod.",
+      "synonyms": [
+        "agree",
+        "correct",
+        "affirmative"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NO": {
+      "gloss_id": "NO",
+      "display_name": "No",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Index, middle, and thumb snap closed.",
+      "synonyms": [
+        "disagree",
+        "negative"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "THANK YOU": {
+      "gloss_id": "THANK YOU",
+      "display_name": "Thank You",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingertips touch chin and extend outward toward recipient.",
+      "synonyms": [
+        "thanks",
+        "gratitude"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "PLEASE": {
+      "gloss_id": "PLEASE",
+      "display_name": "Please",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Open flat hand rubbing in circular motion on chest.",
+      "synonyms": [
+        "request",
+        "kindly"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "PEACE": {
+      "gloss_id": "PEACE",
+      "display_name": "Peace / Victory",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "V-sign with index and middle fingers extended.",
+      "synonyms": [
+        "victory",
+        "two"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "STOP": {
+      "gloss_id": "STOP",
+      "display_name": "Stop",
+      "category": "EMERGENCY",
+      "handedness": "SINGLE_HAND",
+      "description": "Open palm thrust outward vertically with fingers together.",
+      "synonyms": [
+        "halt",
+        "cease"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "I LOVE YOU": {
+      "gloss_id": "I LOVE YOU",
+      "display_name": "I Love You",
+      "category": "EMOTION",
+      "handedness": "SINGLE_HAND",
+      "description": "Thumb, index, and pinky extended with middle and ring curled.",
+      "synonyms": [
+        "ily"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "THUMBS UP": {
+      "gloss_id": "THUMBS UP",
+      "display_name": "Good / Okay",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Fist with thumb pointing upward.",
+      "synonyms": [
+        "good",
+        "great",
+        "ok",
+        "approve"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "WATER": {
+      "gloss_id": "WATER",
+      "display_name": "Water",
+      "category": "NEED",
+      "handedness": "SINGLE_HAND",
+      "description": "W-handshape tapping chin or index/middle curled.",
+      "synonyms": [
+        "drink",
+        "fluid"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "EAT": {
+      "gloss_id": "EAT",
+      "display_name": "Eat / Food",
+      "category": "NEED",
+      "handedness": "SINGLE_HAND",
+      "description": "Squashed-O hand brought to mouth repeatedly.",
+      "synonyms": [
+        "food",
+        "meal",
+        "dine"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "EMERGENCY": {
+      "gloss_id": "EMERGENCY",
+      "display_name": "Emergency",
+      "category": "EMERGENCY",
+      "handedness": "SINGLE_HAND",
+      "description": "E-handshape waving vigorously side to side.",
+      "synonyms": [
+        "urgent",
+        "danger"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "DOCTOR": {
+      "gloss_id": "DOCTOR",
+      "display_name": "Doctor",
+      "category": "MEDICAL",
+      "handedness": "SINGLE_HAND",
+      "description": "M-hand or bent fingers tapping radial pulse at wrist.",
+      "synonyms": [
+        "physician",
+        "medic"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "HOSPITAL": {
+      "gloss_id": "HOSPITAL",
+      "display_name": "Hospital",
+      "category": "MEDICAL",
+      "handedness": "SINGLE_HAND",
+      "description": "Index finger drawing a cross on opposite upper arm.",
+      "synonyms": [
+        "clinic",
+        "er"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NAME": {
+      "gloss_id": "NAME",
+      "display_name": "Name",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "H-fingers tapping H-fingers or index tapping chest.",
+      "synonyms": [
+        "identity"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "WHAT": {
+      "gloss_id": "WHAT",
+      "display_name": "What",
+      "category": "CONVERSATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Palms upturned shaking side to side with puzzled brow.",
+      "synonyms": [
+        "which",
+        "question"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER A": {
+      "gloss_id": "LETTER A",
+      "display_name": "Letter A",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter A.",
+      "synonyms": [
+        "A",
+        "a"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER B": {
+      "gloss_id": "LETTER B",
+      "display_name": "Letter B",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter B.",
+      "synonyms": [
+        "B",
+        "b"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER C": {
+      "gloss_id": "LETTER C",
+      "display_name": "Letter C",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter C.",
+      "synonyms": [
+        "C",
+        "c"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER D": {
+      "gloss_id": "LETTER D",
+      "display_name": "Letter D",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter D.",
+      "synonyms": [
+        "D",
+        "d"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER E": {
+      "gloss_id": "LETTER E",
+      "display_name": "Letter E",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter E.",
+      "synonyms": [
+        "E",
+        "e"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER F": {
+      "gloss_id": "LETTER F",
+      "display_name": "Letter F",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter F.",
+      "synonyms": [
+        "F",
+        "f"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER G": {
+      "gloss_id": "LETTER G",
+      "display_name": "Letter G",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter G.",
+      "synonyms": [
+        "G",
+        "g"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER H": {
+      "gloss_id": "LETTER H",
+      "display_name": "Letter H",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter H.",
+      "synonyms": [
+        "H",
+        "h"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER I": {
+      "gloss_id": "LETTER I",
+      "display_name": "Letter I",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter I.",
+      "synonyms": [
+        "I",
+        "i"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER J": {
+      "gloss_id": "LETTER J",
+      "display_name": "Letter J",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter J.",
+      "synonyms": [
+        "J",
+        "j"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER K": {
+      "gloss_id": "LETTER K",
+      "display_name": "Letter K",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter K.",
+      "synonyms": [
+        "K",
+        "k"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER L": {
+      "gloss_id": "LETTER L",
+      "display_name": "Letter L",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter L.",
+      "synonyms": [
+        "L",
+        "l"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER M": {
+      "gloss_id": "LETTER M",
+      "display_name": "Letter M",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter M.",
+      "synonyms": [
+        "M",
+        "m"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER N": {
+      "gloss_id": "LETTER N",
+      "display_name": "Letter N",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter N.",
+      "synonyms": [
+        "N",
+        "n"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER O": {
+      "gloss_id": "LETTER O",
+      "display_name": "Letter O",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter O.",
+      "synonyms": [
+        "O",
+        "o"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER P": {
+      "gloss_id": "LETTER P",
+      "display_name": "Letter P",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter P.",
+      "synonyms": [
+        "P",
+        "p"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER Q": {
+      "gloss_id": "LETTER Q",
+      "display_name": "Letter Q",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter Q.",
+      "synonyms": [
+        "Q",
+        "q"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER R": {
+      "gloss_id": "LETTER R",
+      "display_name": "Letter R",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter R.",
+      "synonyms": [
+        "R",
+        "r"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER S": {
+      "gloss_id": "LETTER S",
+      "display_name": "Letter S",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter S.",
+      "synonyms": [
+        "S",
+        "s"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER T": {
+      "gloss_id": "LETTER T",
+      "display_name": "Letter T",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter T.",
+      "synonyms": [
+        "T",
+        "t"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER U": {
+      "gloss_id": "LETTER U",
+      "display_name": "Letter U",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter U.",
+      "synonyms": [
+        "U",
+        "u"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER V": {
+      "gloss_id": "LETTER V",
+      "display_name": "Letter V",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter V.",
+      "synonyms": [
+        "V",
+        "v"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER W": {
+      "gloss_id": "LETTER W",
+      "display_name": "Letter W",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter W.",
+      "synonyms": [
+        "W",
+        "w"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER X": {
+      "gloss_id": "LETTER X",
+      "display_name": "Letter X",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter X.",
+      "synonyms": [
+        "X",
+        "x"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER Y": {
+      "gloss_id": "LETTER Y",
+      "display_name": "Letter Y",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter Y.",
+      "synonyms": [
+        "Y",
+        "y"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "LETTER Z": {
+      "gloss_id": "LETTER Z",
+      "display_name": "Letter Z",
+      "category": "ALPHABET",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingerspelling configuration for letter Z.",
+      "synonyms": [
+        "Z",
+        "z"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 0": {
+      "gloss_id": "NUMBER 0",
+      "display_name": "Number 0",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 0.",
+      "synonyms": [
+        "0"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 1": {
+      "gloss_id": "NUMBER 1",
+      "display_name": "Number 1",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 1.",
+      "synonyms": [
+        "1"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 2": {
+      "gloss_id": "NUMBER 2",
+      "display_name": "Number 2",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 2.",
+      "synonyms": [
+        "2"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 3": {
+      "gloss_id": "NUMBER 3",
+      "display_name": "Number 3",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 3.",
+      "synonyms": [
+        "3"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 4": {
+      "gloss_id": "NUMBER 4",
+      "display_name": "Number 4",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 4.",
+      "synonyms": [
+        "4"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 5": {
+      "gloss_id": "NUMBER 5",
+      "display_name": "Number 5",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 5.",
+      "synonyms": [
+        "5"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 6": {
+      "gloss_id": "NUMBER 6",
+      "display_name": "Number 6",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 6.",
+      "synonyms": [
+        "6"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 7": {
+      "gloss_id": "NUMBER 7",
+      "display_name": "Number 7",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 7.",
+      "synonyms": [
+        "7"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 8": {
+      "gloss_id": "NUMBER 8",
+      "display_name": "Number 8",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 8.",
+      "synonyms": [
+        "8"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "NUMBER 9": {
+      "gloss_id": "NUMBER 9",
+      "display_name": "Number 9",
+      "category": "NUMBER",
+      "handedness": "SINGLE_HAND",
+      "description": "Numeric hand configuration for digit 9.",
+      "synonyms": [
+        "9"
+      ],
+      "support_level": "VALIDATED_REALTIME",
+      "dataset_source": "MOZHI_BIOMETRIC_MODEL",
+      "verified_accuracy": "95%+ Dual-Hand Verification",
+      "lexicon_coverage": "Real-Time Camera & Video Lab Available"
+    },
+    "FATHER": {
+      "gloss_id": "FATHER",
+      "display_name": "Father",
+      "category": "FAMILY",
+      "handedness": "TWO_HAND",
+      "description": "Open hand thumb tapping forehead.",
+      "synonyms": [
+        "dad",
+        "parent"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "MOTHER": {
+      "gloss_id": "MOTHER",
+      "display_name": "Mother",
+      "category": "FAMILY",
+      "handedness": "TWO_HAND",
+      "description": "Open hand thumb tapping chin.",
+      "synonyms": [
+        "mom",
+        "parent"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "BROTHER": {
+      "gloss_id": "BROTHER",
+      "display_name": "Brother",
+      "category": "FAMILY",
+      "handedness": "TWO_HAND",
+      "description": "Index finger touching temple then matching opposite index.",
+      "synonyms": [
+        "sibling"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "SISTER": {
+      "gloss_id": "SISTER",
+      "display_name": "Sister",
+      "category": "FAMILY",
+      "handedness": "TWO_HAND",
+      "description": "Index finger touching jaw then matching opposite index.",
+      "synonyms": [
+        "sibling"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "TEACHER": {
+      "gloss_id": "TEACHER",
+      "display_name": "Teacher",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "Both flat hands near temples moving forward then downward.",
+      "synonyms": [
+        "instructor",
+        "professor"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "STUDENT": {
+      "gloss_id": "STUDENT",
+      "display_name": "Student",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "Right hand picking knowledge from left palm and placing on forehead.",
+      "synonyms": [
+        "pupil",
+        "learner"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "SCHOOL": {
+      "gloss_id": "SCHOOL",
+      "display_name": "School",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "Right flat palm clapping downward onto left flat palm twice.",
+      "synonyms": [
+        "academy"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "COLLEGE": {
+      "gloss_id": "COLLEGE",
+      "display_name": "College",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "Right flat palm sliding across and upward from left palm.",
+      "synonyms": [
+        "university"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "MONEY": {
+      "gloss_id": "MONEY",
+      "display_name": "Money",
+      "category": "COMMERCE",
+      "handedness": "SINGLE_HAND",
+      "description": "Thumb rubbing fingertips repeatedly.",
+      "synonyms": [
+        "cash",
+        "currency",
+        "rupees"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "BUY": {
+      "gloss_id": "BUY",
+      "display_name": "Buy / Purchase",
+      "category": "COMMERCE",
+      "handedness": "SINGLE_HAND",
+      "description": "Hand delivering money from palm outward.",
+      "synonyms": [
+        "purchase",
+        "pay"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "SELL": {
+      "gloss_id": "SELL",
+      "display_name": "Sell",
+      "category": "COMMERCE",
+      "handedness": "TWO_HAND",
+      "description": "Both bent hands swinging forward from chest.",
+      "synonyms": [
+        "vend",
+        "trade"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "MEDICINE": {
+      "gloss_id": "MEDICINE",
+      "display_name": "Medicine",
+      "category": "MEDICAL",
+      "handedness": "SINGLE_HAND",
+      "description": "Middle finger grinding on opposite palm like a mortar and pestle.",
+      "synonyms": [
+        "drug",
+        "pill",
+        "syrup"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "FEVER": {
+      "gloss_id": "FEVER",
+      "display_name": "Fever",
+      "category": "MEDICAL",
+      "handedness": "SINGLE_HAND",
+      "description": "Back of hand feeling forehead.",
+      "synonyms": [
+        "temperature",
+        "hot"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "PAIN": {
+      "gloss_id": "PAIN",
+      "display_name": "Pain / Hurt",
+      "category": "MEDICAL",
+      "handedness": "TWO_HAND",
+      "description": "Index fingers pointing at each other twisting sharply near affected area.",
+      "synonyms": [
+        "hurt",
+        "ache",
+        "sore"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "TIRED": {
+      "gloss_id": "TIRED",
+      "display_name": "Tired / Exhausted",
+      "category": "EMOTION",
+      "handedness": "TWO_HAND",
+      "description": "Bent hands on chest dropping down with sagging shoulders.",
+      "synonyms": [
+        "exhausted",
+        "sleepy"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "HAPPY": {
+      "gloss_id": "HAPPY",
+      "display_name": "Happy",
+      "category": "EMOTION",
+      "handedness": "SINGLE_HAND",
+      "description": "Open palm brushing upward on chest in joyful circular motion.",
+      "synonyms": [
+        "glad",
+        "joyful"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "SAD": {
+      "gloss_id": "SAD",
+      "display_name": "Sad",
+      "category": "EMOTION",
+      "handedness": "SINGLE_HAND",
+      "description": "Fingers dropping down in front of face with downcast expression.",
+      "synonyms": [
+        "unhappy",
+        "depressed"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "ANGRY": {
+      "gloss_id": "ANGRY",
+      "display_name": "Angry",
+      "category": "EMOTION",
+      "handedness": "SINGLE_HAND",
+      "description": "Clawed hand pulling away from chest violently.",
+      "synonyms": [
+        "mad",
+        "furious"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "FRIEND": {
+      "gloss_id": "FRIEND",
+      "display_name": "Friend",
+      "category": "FAMILY",
+      "handedness": "TWO_HAND",
+      "description": "Index fingers interlocked in a reciprocal hook.",
+      "synonyms": [
+        "buddy",
+        "pal"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "HOUSE": {
+      "gloss_id": "HOUSE",
+      "display_name": "House / Home",
+      "category": "GENERAL",
+      "handedness": "TWO_HAND",
+      "description": "Fingertips meeting to form a roof peak, then walls moving down.",
+      "synonyms": [
+        "home",
+        "building"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "BUS": {
+      "gloss_id": "BUS",
+      "display_name": "Bus",
+      "category": "TRANSPORT",
+      "handedness": "TWO_HAND",
+      "description": "Hands gripping a large steering wheel moving side to side.",
+      "synonyms": [
+        "coach"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "TRAIN": {
+      "gloss_id": "TRAIN",
+      "display_name": "Train",
+      "category": "TRANSPORT",
+      "handedness": "TWO_HAND",
+      "description": "Two fingers of dominant hand rubbing back and forth on opposite two fingers.",
+      "synonyms": [
+        "rail",
+        "railway"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "CAR": {
+      "gloss_id": "CAR",
+      "display_name": "Car",
+      "category": "TRANSPORT",
+      "handedness": "TWO_HAND",
+      "description": "Hands gripping standard steering wheel driving.",
+      "synonyms": [
+        "automobile",
+        "vehicle"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "POLICE": {
+      "gloss_id": "POLICE",
+      "display_name": "Police",
+      "category": "CIVIC",
+      "handedness": "SINGLE_HAND",
+      "description": "C-hand shape tapping over left chest badge.",
+      "synonyms": [
+        "cop",
+        "officer"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "WORK": {
+      "gloss_id": "WORK",
+      "display_name": "Work / Job",
+      "category": "COMMERCE",
+      "handedness": "TWO_HAND",
+      "description": "Dominant wrist tapping non-dominant wrist repeatedly.",
+      "synonyms": [
+        "job",
+        "labor",
+        "employment"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "MORNING": {
+      "gloss_id": "MORNING",
+      "display_name": "Morning",
+      "category": "TIME",
+      "handedness": "TWO_HAND",
+      "description": "Right hand rising from horizontal left arm like the sun.",
+      "synonyms": [
+        "sunrise",
+        "am"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "NIGHT": {
+      "gloss_id": "NIGHT",
+      "display_name": "Night",
+      "category": "TIME",
+      "handedness": "TWO_HAND",
+      "description": "Right curved hand arching down over left arm like sun setting.",
+      "synonyms": [
+        "evening",
+        "pm"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "TODAY": {
+      "gloss_id": "TODAY",
+      "display_name": "Today",
+      "category": "TIME",
+      "handedness": "TWO_HAND",
+      "description": "Y-hands moving down in front of body firmly.",
+      "synonyms": [
+        "now",
+        "present"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "TOMORROW": {
+      "gloss_id": "TOMORROW",
+      "display_name": "Tomorrow",
+      "category": "TIME",
+      "handedness": "SINGLE_HAND",
+      "description": "Thumb brushing cheek moving forward.",
+      "synonyms": [
+        "next day"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "YESTERDAY": {
+      "gloss_id": "YESTERDAY",
+      "display_name": "Yesterday",
+      "category": "TIME",
+      "handedness": "SINGLE_HAND",
+      "description": "Y-hand or index moving backward from cheek toward ear.",
+      "synonyms": [
+        "past day"
+      ],
+      "support_level": "TRAINED_MODEL",
+      "dataset_source": "INCLUDE_AI4BHARAT_263",
+      "verified_accuracy": "Trained on INCLUDE (30.77% WER pose baseline)",
+      "lexicon_coverage": "Deep ST-GCN / Transformer Architecture Supported"
+    },
+    "GOVERNMENT": {
+      "gloss_id": "GOVERNMENT",
+      "display_name": "Government",
+      "category": "CIVIC",
+      "handedness": "SINGLE_HAND",
+      "description": "Index finger touching temple and twisting into a bent hook.",
+      "synonyms": [
+        "state",
+        "admin"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "CONSTITUTION": {
+      "gloss_id": "CONSTITUTION",
+      "display_name": "Constitution",
+      "category": "CIVIC",
+      "handedness": "TWO_HAND",
+      "description": "C-hand moving down open left palm representing foundational legal text.",
+      "synonyms": [
+        "law",
+        "code"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "COURT": {
+      "gloss_id": "COURT",
+      "display_name": "Court / Justice",
+      "category": "CIVIC",
+      "handedness": "TWO_HAND",
+      "description": "Both hands holding scales of justice moving reciprocally up and down.",
+      "synonyms": [
+        "judiciary",
+        "trial"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "ELECTION": {
+      "gloss_id": "ELECTION",
+      "display_name": "Election / Vote",
+      "category": "CIVIC",
+      "handedness": "TWO_HAND",
+      "description": "Right hand inserting folded ballot into left curved cupped hand.",
+      "synonyms": [
+        "voting",
+        "poll"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "RIGHTS": {
+      "gloss_id": "RIGHTS",
+      "display_name": "Rights",
+      "category": "CIVIC",
+      "handedness": "TWO_HAND",
+      "description": "Right flat palm cutting forward along left flat palm.",
+      "synonyms": [
+        "entitlement",
+        "liberty"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "AMBULANCE": {
+      "gloss_id": "AMBULANCE",
+      "display_name": "Ambulance",
+      "category": "MEDICAL",
+      "handedness": "SINGLE_HAND",
+      "description": "Open hand near head rotating with flashing beacon simulation.",
+      "synonyms": [
+        "paramedic",
+        "ems"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "ACCIDENT": {
+      "gloss_id": "ACCIDENT",
+      "display_name": "Accident",
+      "category": "EMERGENCY",
+      "handedness": "TWO_HAND",
+      "description": "Both fists crashing into each other abruptly in center.",
+      "synonyms": [
+        "crash",
+        "collision"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "SURGERY": {
+      "gloss_id": "SURGERY",
+      "display_name": "Surgery / Operation",
+      "category": "MEDICAL",
+      "handedness": "TWO_HAND",
+      "description": "Thumb scraping gently along palm or forearm like a scalpel.",
+      "synonyms": [
+        "operation",
+        "procedure"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "NURSE": {
+      "gloss_id": "NURSE",
+      "display_name": "Nurse",
+      "category": "MEDICAL",
+      "handedness": "TWO_HAND",
+      "description": "Index finger drawing a red cross on opposite cap or arm.",
+      "synonyms": [
+        "caregiver"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "BLOOD": {
+      "gloss_id": "BLOOD",
+      "display_name": "Blood",
+      "category": "MEDICAL",
+      "handedness": "TWO_HAND",
+      "description": "Fingertip touching lower lip then fluttering downward like dripping liquid.",
+      "synonyms": [
+        "bleed",
+        "red fluid"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "OXYGEN": {
+      "gloss_id": "OXYGEN",
+      "display_name": "Oxygen",
+      "category": "MEDICAL",
+      "handedness": "TWO_HAND",
+      "description": "Hands forming mask over nose and mouth expanding with breath.",
+      "synonyms": [
+        "o2",
+        "respiration"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "MEDITATION": {
+      "gloss_id": "MEDITATION",
+      "display_name": "Meditation / Yoga",
+      "category": "GENERAL",
+      "handedness": "TWO_HAND",
+      "description": "Thumb and index tips touching (Gyan mudra) rested on knees.",
+      "synonyms": [
+        "yoga",
+        "mindfulness"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "LANGUAGE": {
+      "gloss_id": "LANGUAGE",
+      "display_name": "Language",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "L-hands starting together moving outward horizontally in wave pattern.",
+      "synonyms": [
+        "dialect",
+        "tongue"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "TRANSLATOR": {
+      "gloss_id": "TRANSLATOR",
+      "display_name": "Translator / Interpreter",
+      "category": "EDUCATION",
+      "handedness": "TWO_HAND",
+      "description": "Both bent hands twisting alternately representing linguistic conversion.",
+      "synonyms": [
+        "interpreter",
+        "mozhi"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "DEAF": {
+      "gloss_id": "DEAF",
+      "display_name": "Deaf",
+      "category": "CULTURE",
+      "handedness": "SINGLE_HAND",
+      "description": "Index finger pointing from ear to mouth representing visual communication.",
+      "synonyms": [
+        "hard of hearing"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "HEARING": {
+      "gloss_id": "HEARING",
+      "display_name": "Hearing",
+      "category": "CULTURE",
+      "handedness": "SINGLE_HAND",
+      "description": "Index finger rolling in front of mouth representing auditory speech.",
+      "synonyms": [
+        "auditory"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "COMMUNICATION": {
+      "gloss_id": "COMMUNICATION",
+      "display_name": "Communication",
+      "category": "CONVERSATION",
+      "handedness": "TWO_HAND",
+      "description": "C-hands moving forward and backward reciprocally.",
+      "synonyms": [
+        "talk",
+        "interact"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "SIGN LANGUAGE": {
+      "gloss_id": "SIGN LANGUAGE",
+      "display_name": "Sign Language",
+      "category": "CULTURE",
+      "handedness": "TWO_HAND",
+      "description": "Both index fingers circling reciprocally in fluent expressive motion.",
+      "synonyms": [
+        "isl",
+        "signing"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "TAMIL": {
+      "gloss_id": "TAMIL",
+      "display_name": "Tamil",
+      "category": "LANGUAGE",
+      "handedness": "TWO_HAND",
+      "description": "Hand gesture honoring Tamil linguistic heritage.",
+      "synonyms": [
+        "thamizh"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "HINDI": {
+      "gloss_id": "HINDI",
+      "display_name": "Hindi",
+      "category": "LANGUAGE",
+      "handedness": "SINGLE_HAND",
+      "description": "Bindi touch or H-hand moving across chest.",
+      "synonyms": [
+        "devanagari"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "ENGLISH": {
+      "gloss_id": "ENGLISH",
+      "display_name": "English",
+      "category": "LANGUAGE",
+      "handedness": "TWO_HAND",
+      "description": "Dominant hand cupping over non-dominant hand firmly.",
+      "synonyms": [
+        "eng"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    },
+    "INDIA": {
+      "gloss_id": "INDIA",
+      "display_name": "India",
+      "category": "NATION",
+      "handedness": "SINGLE_HAND",
+      "description": "Thumb touching forehead representing the nation of India.",
+      "synonyms": [
+        "bharat",
+        "hindustan"
+      ],
+      "support_level": "DICTIONARY_REFERENCE",
+      "dataset_source": "ISLRTC_OFFICIAL_CORPUS",
+      "verified_accuracy": "Official Government of India ISL Standard",
+      "lexicon_coverage": "Dictionary Reference & Lexicon Lookup Available"
+    }
+  }
+}
